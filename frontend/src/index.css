@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Aurora theme tokens (single source of truth) ───────────────────────── */
+:root {
+  /* dark (default) */
+  --rgb-bg:      11 13 26;      /* #0B0D1A */
+  --rgb-surface: 20 23 41;       /* #141729 */
+  --rgb-surface2:26 31 61;      /* lifted surface for inputs/nested panels */
+  --rgb-line:    42 47 77;      /* #2A2F4D */
+  --rgb-ink:     238 240 255;   /* #EEF0FF */
+  --rgb-muted:   154 160 195;   /* #9AA0C3 */
+  --rgb-primary: 139 92 246;    /* #8B5CF6 */
+  --rgb-accent:  34 211 238;    /* #22D3EE */
+}
+
+html.light {
+  --rgb-bg:      247 247 252;   /* #F7F7FC */
+  --rgb-surface: 255 255 255;   /* #FFFFFF */
+  --rgb-surface2:244 245 252;  /* lifted surface */
+  --rgb-line:    221 224 240;   /* #DDE0F0 */
+  --rgb-ink:     23 26 46;      /* #171A2E */
+  --rgb-muted:   90 96 128;     /* #5A6080 */
+  --rgb-primary: 109 40 217;   /* #6D28D9 */
+  --rgb-accent:  14 116 144;   /* #0E7490 */
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  html.light { color-scheme: light; }
+
+  body {
+    @apply bg-base text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 50% -15%, rgb(var(--rgb-primary) / 0.14), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 85% 110%, rgb(var(--rgb-accent) / 0.08), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: rgb(var(--rgb-surface)); }
+  ::-webkit-scrollbar-thumb { background: rgb(var(--rgb-line)); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--rgb-primary)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .glass   { @apply bg-surface/70 backdrop-blur-md border border-line/70 rounded-2xl; }
+  .glass-2 { @apply bg-surface2/80 border border-line/60 rounded-xl; }
+
+  .btn-primary {
+    @apply font-medium px-5 py-2.5 rounded-xl text-white transition-all duration-200
+           bg-gradient-to-r from-primary to-accent hover:brightness-110
+           shadow-[0_6px_24px_-8px_rgb(var(--rgb-primary)/0.6)] hover:shadow-[0_8px_32px_-8px_rgb(var(--rgb-primary)/0.8)]
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply font-medium px-5 py-2.5 rounded-xl border border-line bg-surface2/60 text-ink
+           hover:border-primary/50 hover:text-ink transition-all duration-200 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply text-muted hover:text-ink font-medium px-3.5 py-2 rounded-lg transition-all duration-200
+           hover:bg-surface2/70 active:scale-95;
+  }
+
+  .input-field {
+    @apply w-full bg-surface2/70 border border-line rounded-xl px-4 py-3
+           text-ink placeholder-muted outline-none
+           focus:border-primary focus:ring-2 focus:ring-primary/25 transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-surface border border-line rounded-2xl p-6
+           shadow-[0_10px_40px_-16px_rgb(0_0_0/0.45)];
+  }
+  html.light .card { @apply shadow-[0_10px_30px_-18px_rgb(23_26_46/0.25)]; }
+
+  .card-hover { @apply card transition-all duration-300 cursor-pointer hover:-translate-y-0.5
+                hover:border-primary/50 hover:shadow-[0_14px_44px_-14px_rgb(var(--rgb-primary)/0.35)]; }
+
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium; }
+
+  .gradient-text { @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent; }
+
+  .section-title { @apply text-2xl font-bold text-ink tracking-tight; }
+
+  .panel-head { @apply flex items-center px-4 py-2 border-b border-line/70 bg-surface/80 text-[11px] font-semibold uppercase tracking-wider text-muted shrink-0; }
+}
+
+/* Monaco current-line highlight */
+.current-exec-line { background: rgb(var(--rgb-primary) / 0.16) !important; border-left: 3px solid rgb(var(--rgb-primary)) !important; }
+.current-exec-glyph::before { content: '▶'; color: rgb(var(--rgb-primary)); font-size: 11px; line-height: 20px; margin-left: 5px; }
+
+/* Soft aurora glow used sparingly */
+.aurora-glow { box-shadow: 0 0 0 1px rgb(var(--rgb-line)/0.6), 0 8px 40px -12px rgb(var(--rgb-primary)/0.35); }
